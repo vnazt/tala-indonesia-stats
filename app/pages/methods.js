@@ -1,0 +1,53 @@
+// pages/methods.js — Methodology & Sources. How every figure was collected,
+// the full source table (each indicator, its World Bank code, its years),
+// what the gaps and the series breaks mean, and the limits of the data.
+
+import { INDICATORS, TOPICS, META, indicatorsByTopic } from '../lib/store.js';
+
+export function renderMethods() {
+  const rows = INDICATORS.map((ind) => {
+    const [y0] = ind.series[0];
+    const [y1] = ind.series[ind.series.length - 1];
+    return `<tr><th scope="row">${ind.name}</th><td>${ind.topic}</td><td class="muted">${ind.code}</td><td class="num">${y0}–${y1}</td><td class="num">${ind.series.length}</td><td>${ind.unit}</td></tr>`;
+  }).join('');
+  const topicCounts = TOPICS.map((t) => {
+    const n = indicatorsByTopic(t.id).length;
+    return `<li><a href="#/${t.id}">${t.name}</a> — ${n} indicator${n === 1 ? '' : 's'}</li>`;
+  }).join('');
+  return `
+  <section class="section"><div class="wrap">
+    <p style="font-size:0.85rem;color:var(--ink-faint);margin-bottom:4px"><a href="#/">Dashboard</a> / Methodology &amp; sources</p>
+    <h1>Methodology &amp; sources</h1>
+    <p class="lede" style="max-width:760px">Tala is a reading of one dataset: the World Bank's World Development Indicators (WDI) for Indonesia. This page says exactly what was taken, when, and what was left out.</p>
+
+    <div class="section-head"><h2>How the figures were collected</h2></div>
+    <dl class="kv">
+      <dt>Country</dt><dd>Indonesia (World Bank country code IDN).</dd>
+      <dt>Source</dt><dd>World Bank, World Development Indicators — the Bank's flagship collection of development statistics, compiled from national statistical offices, central banks and international agencies. <a href="https://data.worldbank.org/country/indonesia">data.worldbank.org/country/indonesia</a></dd>
+      <dt>Retrieved</dt><dd>${META.retrieved}, from the WDI API (api.worldbank.org/v2/country/IDN/indicator/&lt;code&gt;). The API last updated its Indonesia series on 2026-11-11.</dd>
+      <dt>Coverage</dt><dd>${INDICATORS.length} indicators in ${TOPICS.length} topics; most series run 2005–2024 (twenty years). The population pyramid is the 2024 age structure.</dd>
+      <dt>What a value is</dt><dd>The source's own value for that year, rounded only for display (six significant digits). No figure is estimated, interpolated, or filled in from a neighbouring year.</dd>
+      <dt>Missing years</dt><dd>Shown as gaps. Literacy is survey years only; school enrolment stops at the last year the source reports (2018); the education-spending series has a break in 2016, explained on its chart.</dd>
+      <dt>What was left out</dt><dd>Two indicators were checked and dropped: central-government debt (only 2008–2009 reported) and tertiary enrolment (no values for Indonesia in the source). A dropped indicator is not shown as zero — it is not shown at all.</dd>
+      <dt>Cross-check</dt><dd>The headline population figure (283.49 million in 2024) was checked against the age-structure counts, which sum to 283.46 million — the two agree to within rounding.</dd>
+    </dl>
+
+    <div class="section-head" style="margin-top:22px"><h2>Indicators by topic</h2></div>
+    <ul class="tight">${topicCounts}</ul>
+
+    <div class="section-head" style="margin-top:22px"><h2>Full source list</h2><p>Every indicator, its World Bank code, and the years it covers.</p></div>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th scope="col">Indicator</th><th scope="col">Topic</th><th scope="col">World Bank code</th><th scope="col" class="num">Years</th><th scope="col" class="num">Points</th><th scope="col">Unit</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <p style="font-size:0.85rem;color:var(--ink-faint);margin-top:8px">To re-fetch any indicator: https://api.worldbank.org/v2/country/IDN/indicator/&lt;code&gt;?format=json — the code is the one in the table.</p>
+
+    <div class="section-head" style="margin-top:22px"><h2>Limits</h2></div>
+    <ul class="tight">
+      <li>All figures are the World Bank's rendering of Indonesia's statistics. The Bank revises its series; a figure here is the value as retrieved on ${META.retrieved}.</li>
+      <li>Modelled estimates (unemployment, maternal mortality) are labelled as such on their charts.</li>
+      <li>The site carries no regional (province) data: the source used here is national only. That is a gap in coverage, stated plainly, not filled with a guess.</li>
+      <li>Figures are shown in English with the source's own English indicator names, so any reader can re-fetch them.</li>
+    </ul>
+  </div></section>`;
+}
