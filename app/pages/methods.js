@@ -25,7 +25,7 @@ export function renderMethods() {
       <dt>Country</dt><dd>Indonesia (World Bank country code IDN).</dd>
       <dt>Source</dt><dd>World Bank, World Development Indicators — the Bank's flagship collection of development statistics, compiled from national statistical offices, central banks and international agencies. <a href="https://data.worldbank.org/country/indonesia">data.worldbank.org/country/indonesia</a></dd>
       <dt>Retrieved</dt><dd>${META.retrieved}, from the WDI API (api.worldbank.org/v2/country/IDN/indicator/&lt;code&gt;). The API last updated its Indonesia series on 2026-11-11.</dd>
-      <dt>Coverage</dt><dd>${INDICATORS.length} indicators in ${TOPICS.length} topics; most series run 2005–2024 (twenty years). The population pyramid is the 2024 age structure. Plus four indicators for all 38 provinces — population 2025, poverty September 2024, unemployment August 2024, HDI 2024 — collected from BPS and Kemendagri, described below.</dd>
+      <dt>Coverage</dt><dd>${INDICATORS.length} indicators in ${TOPICS.length} topics; most series run 2005–2024 (twenty years). The population pyramid is the 2024 age structure. Plus six indicators for all 38 provinces — population 2025, GRDP 2024, poverty September 2024, unemployment August 2024, HDI 2024 and density 2025 — collected from BPS, Kemendagri and BIG, described below.</dd>
       <dt>What a value is</dt><dd>The source's own value for that year, rounded only for display (six significant digits). No figure is estimated, interpolated, or filled in from a neighbouring year.</dd>
       <dt>Missing years</dt><dd>Shown as gaps. Literacy is survey years only; school enrolment stops at the last year the source reports (2018); the education-spending series has a break in 2016, explained on its chart.</dd>
       <dt>What was left out</dt><dd>Two indicators were checked and dropped: central-government debt (only 2008–2009 reported) and tertiary enrolment (no values for Indonesia in the source). A dropped indicator is not shown as zero — it is not shown at all.</dd>
@@ -38,8 +38,10 @@ export function renderMethods() {
       <dt>Poverty rate, Sep 2024</dt><dd>Statistics Indonesia (BPS) — poverty rate by province, September 2024, read through the BAPPENAS SIMREG regional database. <a href="https://simreg.bappenas.go.id/">simreg.bappenas.go.id</a></dd>
       <dt>Unemployment (TPT), Aug 2024</dt><dd>Statistics Indonesia (BPS) — open unemployment rate by province, August 2024, read through the BAPPENAS SIMREG regional database. <a href="https://simreg.bappenas.go.id/">simreg.bappenas.go.id</a></dd>
       <dt>HDI (IPM), 2024</dt><dd>Statistics Indonesia (BPS) — Human Development Index by province, 2024, published through OpenData Aceh. <a href="https://data.acehprov.go.id/">data.acehprov.go.id</a></dd>
-      <dt>National figure beside a province</dt><dd>The 38 provinces themselves: population is their sum (284,973,643); poverty, unemployment and HDI are population-weighted means of the provincial values. They are labelled as such wherever shown — they are not the official BPS national figure.</dd>
-      <dt>Retrieved</dt><dd>2026-11-29, from the sources above. Every province has all four values; there are no gaps to fill.</dd>
+      <dt>GRDP (PDB), 2024</dt><dd>Statistics Indonesia (BPS) — Gross Regional Domestic Product at current market prices by province, 2024, Table 1 of "PDRB Provinsi-Provinsi di Indonesia menurut Lapangan Usaha 2020–2024" (March 2025). The 2024 figure is very preliminary. Values use the current 38-province boundaries: Papua 85.9, Papua Selatan 33.4, Papua Tengah 174.9, Papua Pegunungan 26.6, Papua Barat 76.2 and Papua Barat Daya 37.0 billion rupiah. <a href="https://www.bps.go.id/">bps.go.id</a></dd>
+      <dt>Density, 2025</dt><dd>Derived, not published: the 2025 population (Kemendagri/Dukcapil) divided by the land area (Badan Informasi Geospasial, via Kepmendagri No 300.2.2-2138/2025). The national density is the total population over the total land area (150.8/km²).</dd>
+      <dt>National figure beside a province</dt><dd>The 38 provinces themselves: population is their sum (284,973,643); GRDP is their sum too (Rp 22,020.6 billion); poverty, unemployment and HDI are population-weighted means of the provincial values; density is the total population over the total land area. They are labelled as such wherever shown — they are not the official BPS national figure.</dd>
+      <dt>Retrieved</dt><dd>2026-11-29, from the sources above. Every province has all six values; there are no gaps to fill.</dd>
     </dl>
 
     <div class="section-head" style="margin-top:22px"><h2>Indicators by topic</h2></div>
@@ -56,7 +58,7 @@ export function renderMethods() {
     <ul class="tight">
       <li>All figures are the World Bank's rendering of Indonesia's statistics. The Bank revises its series; a figure here is the value as retrieved on ${META.retrieved}.</li>
       <li>Modelled estimates (unemployment, maternal mortality) are labelled as such on their charts.</li>
-      <li>Provincial figures come from BPS and Kemendagri, not the World Bank, and cover 2024–2025 only — there is no twenty-year provincial history on this site. The national figures shown beside a province are the 38 provinces themselves (population summed; rates population-weighted), not the official BPS national figure.</li>
+      <li>Provincial figures come from BPS, Kemendagri and BIG, not the World Bank, and cover 2024–2025 only — there is no twenty-year provincial history on this site. The national figures shown beside a province are the 38 provinces themselves (population and GRDP summed; rates population-weighted; density total population over total area), not the official BPS national figure.</li>
       <li>Figures are shown in English with the source's own English indicator names, so any reader can re-fetch them.</li>
     </ul>
   </div></section>`;

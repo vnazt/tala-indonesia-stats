@@ -7,7 +7,7 @@ export function renderAbout() {
     <p style="font-size:0.85rem;color:var(--ink-faint);margin-bottom:4px"><a href="#/">Dashboard</a> / About</p>
     <h1>About Tala</h1>
     <p class="lede" style="max-width:760px">Tala is an independent reading of Indonesia's official statistics, built for one purpose: to let anyone find a real figure, see where it came from, and watch it move over twenty years.</p>
-    <p style="max-width:760px">The name is the Indonesian word for counting and measuring. The site is original throughout — its design, its text, its charts — and it copies no statistical office's brand, text or images. Only the figures themselves come from elsewhere: national figures from the World Bank's World Development Indicators, provincial figures from BPS and Kemendagri, and every one of them is attributed on the page where it appears.</p>
+    <p style="max-width:760px">The name is the Indonesian word for counting and measuring. The site is original throughout — its design, its text, its charts — and it copies no statistical office's brand, text or images. Only the figures themselves come from elsewhere: national figures from the World Bank's World Development Indicators, provincial figures from BPS, Kemendagri and BIG, and every one of them is attributed on the page where it appears.</p>
     <p style="max-width:760px">Tala is a static site: it runs entirely from its own files, makes no network request, and works offline in a desktop browser and on a phone. Its charts are drawn by its own small SVG library; its data is two files, <code>app/data/stats.js</code> and <code>app/data/provinces.js</code>, that anyone can open and check against the source.</p>
 
     <div class="section-head" style="margin-top:22px"><h2>Glossary</h2><p>Terms as the site uses them.</p></div>
@@ -27,6 +27,8 @@ export function renderAbout() {
       <dt>CO2e per capita</dt><dd>Carbon-dioxide-equivalent emissions per person, excluding land use and forestry.</dd>
       <dt>Open unemployment rate (TPT)</dt><dd>Indonesia's headline unemployment measure (Tingkat Pengangguran Terbuka): the share of the labour force without work but available for and seeking it. Shown for the provinces from BPS, August 2024.</dd>
       <dt>Human Development Index (IPM)</dt><dd>A 0–100 summary of health, education and living standards (Indeks Pembangunan Manusia). Shown for the provinces from BPS, 2024.</dd>
+      <dt>GRDP (PDB)</dt><dd>Gross Regional Domestic Product — the value of everything produced in a province in a year, at current market prices. Shown for the provinces from BPS, 2024 (very preliminary), in billion rupiah.</dd>
+      <dt>Population density</dt><dd>People per square kilometre of land. Shown for the provinces as a derived figure: the 2025 population divided by the land area (Badan Informasi Geospasial).</dd>
       <dt>Dependency ratio</dt><dd>People under 15 or over 64 per 100 people of working age (15–64).</dd>
       <dt>Net enrolment</dt><dd>The share of children of the official school age for a level who are actually enrolled at that level.</dd>
     </dl>
