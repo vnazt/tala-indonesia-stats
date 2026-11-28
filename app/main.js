@@ -1,6 +1,7 @@
 // main.js — the router. The site is a single page whose views are hash
 // routes, so every section is reached by a link and the back button works:
-//   #/            dashboard
+//   #/            dashboard (Province Atlas hero)
+//   #/provinces   the Province Atlas: all 38 provinces
 //   #/<topic>     a topic page (population, economy, labour, poverty,
 //                 health, education, energy, technology, trade)
 //   #/explorer    the Data Explorer
@@ -10,7 +11,8 @@
 
 import { TOPICS } from './lib/store.js';
 import { attachTooltips } from './lib/charts.js';
-import { renderHome } from './pages/home.js';
+import { renderHome, wireHome } from './pages/home.js';
+import { renderProvinces, wireProvinces } from './pages/provinces.js';
 import { renderTopic, wireTopic } from './pages/topic.js';
 import { renderExplorer, wireExplorer } from './pages/explorer.js';
 import { renderMethods } from './pages/methods.js';
@@ -32,6 +34,11 @@ function render() {
   let wire = null;
   if (page === '') {
     html = renderHome();
+    wire = () => wireHome(render);
+  } else if (page === 'provinces') {
+    html = renderProvinces();
+    title = 'The provinces — Tala';
+    wire = () => wireProvinces(render);
   } else if (TOPIC_IDS.has(page)) {
     html = renderTopic(page);
     title = `${TOPICS.find((t) => t.id === page).name} — Tala`;

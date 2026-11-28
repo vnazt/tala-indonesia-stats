@@ -25,11 +25,21 @@ export function renderMethods() {
       <dt>Country</dt><dd>Indonesia (World Bank country code IDN).</dd>
       <dt>Source</dt><dd>World Bank, World Development Indicators — the Bank's flagship collection of development statistics, compiled from national statistical offices, central banks and international agencies. <a href="https://data.worldbank.org/country/indonesia">data.worldbank.org/country/indonesia</a></dd>
       <dt>Retrieved</dt><dd>${META.retrieved}, from the WDI API (api.worldbank.org/v2/country/IDN/indicator/&lt;code&gt;). The API last updated its Indonesia series on 2026-11-11.</dd>
-      <dt>Coverage</dt><dd>${INDICATORS.length} indicators in ${TOPICS.length} topics; most series run 2005–2024 (twenty years). The population pyramid is the 2024 age structure.</dd>
+      <dt>Coverage</dt><dd>${INDICATORS.length} indicators in ${TOPICS.length} topics; most series run 2005–2024 (twenty years). The population pyramid is the 2024 age structure. Plus four indicators for all 38 provinces — population 2025, poverty September 2024, unemployment August 2024, HDI 2024 — collected from BPS and Kemendagri, described below.</dd>
       <dt>What a value is</dt><dd>The source's own value for that year, rounded only for display (six significant digits). No figure is estimated, interpolated, or filled in from a neighbouring year.</dd>
       <dt>Missing years</dt><dd>Shown as gaps. Literacy is survey years only; school enrolment stops at the last year the source reports (2018); the education-spending series has a break in 2016, explained on its chart.</dd>
       <dt>What was left out</dt><dd>Two indicators were checked and dropped: central-government debt (only 2008–2009 reported) and tertiary enrolment (no values for Indonesia in the source). A dropped indicator is not shown as zero — it is not shown at all.</dd>
       <dt>Cross-check</dt><dd>The headline population figure (283.49 million in 2024) was checked against the age-structure counts, which sum to 283.46 million — the two agree to within rounding.</dd>
+    </dl>
+
+    <div class="section-head" style="margin-top:22px"><h2>The provincial figures</h2></div>
+    <dl class="kv">
+      <dt>Population, 2025</dt><dd>Ministry of Home Affairs, Directorate General of Population and Civil Registration (Kemendagri / Dukcapil) — population by province, 2025, Kepmendagri No 300.2.2-2138/2025. <a href="https://www.dukcapil.kemendagri.go.id/">dukcapil.kemendagri.go.id</a></dd>
+      <dt>Poverty rate, Sep 2024</dt><dd>Statistics Indonesia (BPS) — poverty rate by province, September 2024, read through the BAPPENAS SIMREG regional database. <a href="https://simreg.bappenas.go.id/">simreg.bappenas.go.id</a></dd>
+      <dt>Unemployment (TPT), Aug 2024</dt><dd>Statistics Indonesia (BPS) — open unemployment rate by province, August 2024, read through the BAPPENAS SIMREG regional database. <a href="https://simreg.bappenas.go.id/">simreg.bappenas.go.id</a></dd>
+      <dt>HDI (IPM), 2024</dt><dd>Statistics Indonesia (BPS) — Human Development Index by province, 2024, published through OpenData Aceh. <a href="https://data.acehprov.go.id/">data.acehprov.go.id</a></dd>
+      <dt>National figure beside a province</dt><dd>The 38 provinces themselves: population is their sum (284,973,643); poverty, unemployment and HDI are population-weighted means of the provincial values. They are labelled as such wherever shown — they are not the official BPS national figure.</dd>
+      <dt>Retrieved</dt><dd>2026-11-29, from the sources above. Every province has all four values; there are no gaps to fill.</dd>
     </dl>
 
     <div class="section-head" style="margin-top:22px"><h2>Indicators by topic</h2></div>
@@ -46,7 +56,7 @@ export function renderMethods() {
     <ul class="tight">
       <li>All figures are the World Bank's rendering of Indonesia's statistics. The Bank revises its series; a figure here is the value as retrieved on ${META.retrieved}.</li>
       <li>Modelled estimates (unemployment, maternal mortality) are labelled as such on their charts.</li>
-      <li>The site carries no regional (province) data: the source used here is national only. That is a gap in coverage, stated plainly, not filled with a guess.</li>
+      <li>Provincial figures come from BPS and Kemendagri, not the World Bank, and cover 2024–2025 only — there is no twenty-year provincial history on this site. The national figures shown beside a province are the 38 provinces themselves (population summed; rates population-weighted), not the official BPS national figure.</li>
       <li>Figures are shown in English with the source's own English indicator names, so any reader can re-fetch them.</li>
     </ul>
   </div></section>`;

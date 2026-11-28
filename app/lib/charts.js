@@ -4,14 +4,14 @@
 // attachTooltips(). All numbers come from app/data/stats.js.
 
 const C = {
-  teal: '#0e6b5c',
-  tealDeep: '#0a4a40',
-  amber: '#c77f0a',
+  indigo: '#1e2a4a',
+  indigoDeep: '#141d33',
+  terra: '#c75b39',
   coral: '#b4442c',
-  slate: '#5b6b66',
+  slate: '#5b606b',
   grid: '#e7e2d6',
-  female: '#0e6b5c',
-  male: '#c77f0a',
+  female: '#1e2a4a',
+  male: '#c75b39',
 };
 
 function esc(s) {
@@ -61,7 +61,7 @@ function axes(x0, y0, x1, y1, ticks, yMin, yMax, xLabels, opts) {
 export function lineChart(series, opts = {}) {
   const W = 640, H = opts.height || 260;
   const padL = 52, padR = 14, padT = 12, padB = 30;
-  const color = opts.color || C.teal;
+  const color = opts.color || C.indigo;
   const vals = series.map(([, v]) => v);
   const years = series.map(([y]) => y);
   let yMin = Math.min(...vals), yMax = Math.max(...vals);
@@ -85,7 +85,7 @@ export function lineChart(series, opts = {}) {
     ${axes(padL, padT, W - padR, H - padB, tickEls, tMin, tMax, xLabels, opts)}
     ${area}<path d="${path}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
     ${circles}
-    <g class="tip" visibility="hidden"><rect rx="6" fill="#16211e" opacity="0.92"/><text fill="#fff" font-size="12" font-weight="600"></text></g>
+    <g class="tip" visibility="hidden"><rect rx="6" fill="#1a1d26" opacity="0.92"/><text fill="#fff" font-size="12" font-weight="600"></text></g>
   </svg>`;
 }
 
@@ -93,7 +93,7 @@ export function lineChart(series, opts = {}) {
 export function barChart(series, opts = {}) {
   const W = 640, H = opts.height || 260;
   const padL = 52, padR = 14, padT = 12, padB = 30;
-  const color = opts.color || C.teal;
+  const color = opts.color || C.indigo;
   const vals = series.map(([, v]) => v);
   const years = series.map(([y]) => y);
   const yMin = Math.min(0, ...vals), yMax = Math.max(...vals);
@@ -118,7 +118,42 @@ export function barChart(series, opts = {}) {
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria || 'Bar chart')}" data-points="${pointsJson}" data-tip="1" style="width:100%;height:auto;display:block">
     ${axes(padL, padT, W - padR, H - padB, tickEls, tMin, tMax, xLabels, opts)}
     ${bars}
-    <g class="tip" visibility="hidden"><rect rx="6" fill="#16211e" opacity="0.92"/><text fill="#fff" font-size="12" font-weight="600"></text></g>
+    <g class="tip" visibility="hidden"><rect rx="6" fill="#1a1d26" opacity="0.92"/><text fill="#fff" font-size="12" font-weight="600"></text></g>
+  </svg>`;
+}
+
+/** A horizontal bar chart for ranked lists (provinces). rows: [{label, value}, ...],
+ *  already in the order to draw, first row on top. opts: {color, rowH, height,
+ *  labelWidth, yFmt, aria, highlightFirst}. */
+export function hBarChart(rows, opts = {}) {
+  const W = 640;
+  const rowH = opts.rowH || 24;
+  const H = opts.height || (rows.length * rowH + 36);
+  const padL = opts.labelWidth || 168, padR = 58, padT = 8, padB = 28;
+  const color = opts.color || C.indigo;
+  const maxV = Math.max(...rows.map((r) => r.value), 0);
+  const ticks = niceTicks(0, maxV, 4);
+  const tMax = ticks[ticks.length - 1] || 1;
+  const X = (v) => (v / tMax) * (W - padL - padR);
+  const barH = Math.min(15, rowH * 0.62);
+  const bars = rows.map((r, i) => {
+    const y = padT + i * rowH + (rowH - barH) / 2;
+    const fill = opts.highlightFirst && i === 0 ? C.terra : color;
+    const label = opts.yFmt ? opts.yFmt(r.value) : String(r.value);
+    return `<text x="${padL - 8}" y="${(y + barH / 2 + 4).toFixed(1)}" text-anchor="end" font-size="11.5" fill="#1a1d26">${esc(r.label)}</text>
+    <rect x="${padL}" y="${y.toFixed(1)}" width="${Math.max(1, X(r.value)).toFixed(1)}" height="${barH.toFixed(1)}" rx="2" fill="${fill}"><title>${esc(r.label)}: ${esc(label)}</title></rect>
+    <text x="${(padL + X(r.value) + 6).toFixed(1)}" y="${(y + barH / 2 + 4).toFixed(1)}" font-size="11.5" font-weight="600" fill="#1a1d26">${esc(label)}</text>`;
+  }).join('');
+  const axis = ticks.map((v) => {
+    const x = padL + X(v);
+    return `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${(H - padB).toFixed(1)}" stroke="${C.grid}" stroke-width="1"/>
+    <text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="${C.slate}">${esc(fmtTick(v))}</text>`;
+  }).join('');
+  const pointsJson = esc(JSON.stringify(rows.map((r, i) => ({ x: padL + X(r.value), y: padT + i * rowH + rowH / 2, label: `${r.label}: ${opts.yFmt ? opts.yFmt(r.value) : r.value}` }))));
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria || 'Horizontal bar chart')}" data-points="${pointsJson}" data-tip="1" style="width:100%;height:auto;display:block">
+    ${axis}
+    ${bars}
+    <g class="tip" visibility="hidden"><rect rx="6" fill="#1a1d26" opacity="0.92"/><text fill="#fff" font-size="12" font-weight="600"></text></g>
   </svg>`;
 }
 
@@ -145,7 +180,7 @@ export function donutChart(parts, opts = {}) {
   return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria || 'Donut chart')}" style="width:220px;height:auto;flex:none">
       ${arcs}
-      <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="26" font-weight="700" fill="#16211e">${esc(opts.center || '')}</text>
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1d26">${esc(opts.center || '')}</text>
       <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="11" fill="${C.slate}">${esc(opts.centerSub || '')}</text>
     </svg>
     <div style="font-size:0.9rem;display:flex;flex-direction:column;gap:6px">${legend}</div>
@@ -194,7 +229,7 @@ export function sparkline(series, opts = {}) {
   const X = (i) => 2 + (i / Math.max(1, series.length - 1)) * (W - 4);
   const Y = (v) => 3 + (1 - (v - yMin) / (yMax - yMin)) * (H - 6);
   const path = series.map(([, v], i) => (i === 0 ? `M${X(i).toFixed(1)},${Y(v).toFixed(1)}` : `L${X(i).toFixed(1)},${Y(v).toFixed(1)}`)).join(' ');
-  const color = opts.color || C.teal;
+  const color = opts.color || C.indigo;
   const last = series[series.length - 1];
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trend, latest ${last[0]}: ${last[1]}" style="width:100%;height:36px;display:block">
     <path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
